@@ -89,6 +89,18 @@ The server stays private on `127.0.0.1` by default. To draw on your phone or tab
 
 [docs/tried.md](docs/tried.md) says on which systems this was done, and what wasn't tried.
 
+## Real-data comparison
+
+On a public PHerc. 814 crop (slices 20–40), a scripted comparison recorded one initial drawing stroke, 21 key presses and 7 seconds of processing wait for Scroll-Annotator, versus 21 drawing strokes and 20 key presses in napari. This is 95.2% fewer drawing strokes, not a measured reduction in total human annotation time or proof of equivalent accuracy. The sheet moves little in this crop; correction time and real-data accuracy remain unmeasured.
+
+| Scroll-Annotator, slice 40 | napari, slice 40 |
+|---|---|
+| ![Followed trace](docs/comparison/pictures/real-ours-20-slices-on.png) | ![Repeated trace](docs/comparison/pictures/real-napari-20-slices-on.png) |
+
+See [comparison methodology, scan attribution and limitations](docs/comparison.md), including VC3D comparisons and synthetic-data measurements. The scan images remain CC BY-NC 4.0.
+
+The owner has personally confirmed phone pairing and Samsung S Pen annotation on physical hardware; independent hardware testing and community adoption have not yet been established.
+
 ## Your first wrap
 
 1. Press **N**. "Wrap 001" stands in the list, ready to paint.
