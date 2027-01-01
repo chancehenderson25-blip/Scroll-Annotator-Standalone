@@ -8,7 +8,11 @@ VC3D and other programs, and comes in from such files too.
 **In preparation. Not released. The license is still to be chosen**, so for now nobody may copy or pass on this code. The parts that come from
 others keep their own licenses: see [NOTICES.md](NOTICES.md).
 
-The app was written with AI chats (Claude) for its owner.
+Developed with assistance from Claude and Codex.
+
+![Three linked views of the synthetic scan](docs/pictures/standalone.png)
+
+**Try the workspace:** choose **3** for XY, XZ and YZ. Drag with **Hand (A)** to pan. Keep **Move: linked** and **Zoom: free** to follow one location at different magnifications. Before relinking, check **Last clicked** or choose a specific main view in that dropdown. Use **Layout** for presets, drag the dotted grips to reorder, and resize with the dividers. [Compare with VC3D and napari](docs/comparison.md).
 
 ![The app: one wrap of a made-up scroll painted blue, with a stretch of its inner ply yellow and its outer ply green](docs/pictures/wrap-and-plies.png)
 
@@ -17,7 +21,9 @@ cuts, and the saved labels in VC3D.*
 
 ## Install and start
 
-You need Python 3.12 or newer, git, a present-day browser, and about 300 MB of room. The last command makes a small made-up scroll, which takes up to
+**Quick start from a ZIP:** extract the entire folder. Install [Python 3.12 or newer](https://www.python.org/downloads/). Double-click **Launch Scroll-Annotator.bat** on Windows or run **sh launch.sh** on Linux with python3-venv installed. Type **y** to create a local virtual environment and download dependencies. On an empty shelf, select **Try sample offline**. Keep the terminal open. For a local scan use **Scans > My scrolls > + Add scan > Browse**. The public gallery and streaming need internet.
+
+**Manual setup:** use a modern browser and git (private repository access required for cloning). From an extracted ZIP skip the clone and cd lines and open a terminal in the extracted folder. The last command makes a small made-up scroll, which takes up to
 a minute and no network, and opens it in your browser. If no page opens, go to http://127.0.0.1:8642/ yourself.
 
 ### Windows
@@ -74,7 +80,7 @@ named at the start (`... -m scroll_annotator C:\scans\roll.zarr`) or added on th
 
 ## Pair your phone (local Wi-Fi, no account needed)
 
-The server stays private on `127.0.0.1` by default. To draw on your phone or tablet (e.g. Samsung S Pen) over the same Wi-Fi network:
+The server stays private on `127.0.0.1` by default. To draw on your phone or tablet (e.g. Samsung S Pen) over a trusted Wi-Fi network (unencrypted HTTP):
 
 1. On your PC, click **Pair** on the left rail.
 2. Scan the QR code with your phone's camera (both devices must be on the same local Wi-Fi — no internet or account required).
@@ -89,9 +95,9 @@ The server stays private on `127.0.0.1` by default. To draw on your phone or tab
 2. Hold the left mouse button, or put the pen down, and go along one gray band all the way round. Scroll to zoom, **Shift+wheel** to step through slices, **A** for Hand, **Ctrl+Z** to undo. Press **C** for linked views and **Ctrl+click** to center them on a voxel.
 3. Press **E**: you are ten slices on.
 4. Press **F**. A green trace appears: your wrap, carried here by looking at the scan. Compare it with the band. **Y** keeps it, **Esc** drops it.
-5. Under **Places > Labels and points, out and in**, press **Save**. The page says where the label volume lies.
+5. Click **Export** on the left, then **Save**. The page says where the label volume lies.
 
-Every stroke is saved the moment it is finished. **?** shows all keys, and [docs/guide.md](docs/guide.md) every tool.
+Wait for **Saved** before closing. If disconnected, keep the page open until queued strokes sync. **?** shows all keys, and [docs/guide.md](docs/guide.md) every tool.
 
 ## What it can't do
 
@@ -126,7 +132,7 @@ unless a `meta.json` beside the pictures says it. Such a folder has no smaller s
 Volumes packed with vc-delta3d open too once that package is installed (`pip install vc-delta3d`). This was tried with a small volume
 packed for the purpose, not with a published one.
 
-What couldn't be read, a broken file or no answer from the address, is striped blue and can't be painted. It is never shown as dark scan. If a whole size
+**Local packed scans:** select a folder containing paired `.dat` and `.idx.npy` files. Unavailable regions are masked and cannot be painted. If a whole size
 of the scan can't be read, the shelf says which.
 
 **A piece of a real scan:** the shelf can fetch a small piece of PHerc. 814 (128 slices of 512 x 512 voxels, about 34 MB) from the Vesuvius Challenge's

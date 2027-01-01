@@ -1,10 +1,17 @@
 @echo off
-cd /d "%~dp0"
+cd /d "%~dp0" || exit /b 1
 if exist ".venv\Scripts\python.exe" (
-  ".venv\Scripts\python.exe" -m scroll_annotator %*
-) else if exist "C:\ai-model\scroll-tools\env\Scripts\python.exe" (
-  "C:\ai-model\scroll-tools\env\Scripts\python.exe" -m scroll_annotator %*
+  ".venv\Scripts\python.exe" setup_launch.py %*
 ) else (
-  py -m scroll_annotator %*
+  where py >nul 2>&1
+  if errorlevel 1 (
+    python setup_launch.py %*
+  ) else (
+    py setup_launch.py %*
+  )
 )
-pause
+if errorlevel 1 (
+  echo Check that Python 3.12 or newer is installed. See README.md for manual setup.
+  pause
+  exit /b 1
+)

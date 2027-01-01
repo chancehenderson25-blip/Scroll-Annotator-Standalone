@@ -7,6 +7,7 @@ const Shelf = (() => {
     leave = null,
     on = false,
     D = null,
+    catalogFailed = false,
     adding = false,
     editing = '',
     say = '',
@@ -117,7 +118,9 @@ const Shelf = (() => {
         ? `<p class="say" role="alert" style="margin:8px 14px">${esc(say)}</p>`
         : '';
     if (showAll) {
-      box.innerHTML = `<header>${back}${tabs}${tools}</header>${notice}${Gallery.renderHtml()}<footer>${esc(Gallery.data?.credit || '')}</footer>`;
+      const contents = catalogFailed ? '<div class="gempty">Gallery unavailable. Open My scrolls to use local scans. <button data-retry="1">Retry</button></div>' : Gallery.renderHtml();
+      const start = !D.scans.length ? '<div class="firstScan"><button class="go" data-sample="1">Try sample offline</button><button data-newscan="1">+ Add scan</button></div>' : '';
+      box.innerHTML = `<header>${back}${tabs}${tools}</header>${notice}${start}${contents}<footer>${esc(Gallery.data?.credit || '')}</footer>`;
       Gallery.attach(box);
     } else if (!D.visitor && gs) {
       box.innerHTML=`<header>${back}${tabs}${myTools}</header>${notice}${library()}<footer>${whoWord(D.open_to)} Annotations saved in ${esc(D.folder)}/marks.</footer>`;
@@ -126,7 +129,7 @@ const Shelf = (() => {
       if (typeof Gallery !== 'undefined') Gallery.detach();
       box.innerHTML = `<header>${back}${tabs}</header><main>${notice}${D.scans.map(one).join('') || '<p class="dim">No scans added yet. Pick a scroll under All scrolls or click Browse\u2026 to open a local folder.</p>'}${add()}${real()}</main><footer>${whoWord(D.open_to)} ${D.folder ? `Annotations saved in ${esc(D.folder)}/marks.` : 'Annotations are saved on the host computer.'}</footer>`;
     }
-    if (busy) for (const e of box.querySelectorAll('main button,main input,main select,.gwrap button')) e.disabled = true;
+    if (busy) for (const e of box.querySelectorAll('button,input,select')) e.disabled = true;
   }
   async function ask(what, body, words) {
     busy = words;
@@ -161,7 +164,9 @@ const Shelf = (() => {
     render();
     if (D && !D.visitor) {
       if (typeof Gallery !== 'undefined' && !Gallery.data) Gallery.fetchList(false).then(()=>{
-        if (!on || !Gallery.data) return;
+        catalogFailed=!Gallery.data;
+        if (!on) return;
+        if (catalogFailed && tab !== 'all') return;
         if (tab==='all') return render();
         // Upgrade CT previews to catalog meshes without resetting open forms.
         for (const el of box.querySelectorAll('.mycard')) {
@@ -186,7 +191,12 @@ const Shelf = (() => {
     const v = t.dataset;
     if (v.mine || v.dismiss || v.tab || 'edit' in v || 'filter' in v) adding=false;
     if (v.dismiss) say="";
+    if (v.retry) {
+      catalogFailed=false;
+      return load();
+    }
     if (v.newscan) {
+      tab='mine';
       adding=true;
       mine.selected=editing=say='';
       render();

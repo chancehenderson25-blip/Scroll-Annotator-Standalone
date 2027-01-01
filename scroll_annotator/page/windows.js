@@ -8,7 +8,7 @@ const WINS = {
     key: ['k', 'keyb'],
     lay: ['l', 'layb'],
     pls: ['l', 'plb'],
-    fil: ['l', 'filb'],
+    fil: ['l', 'expb'],
     addm: ['l', 'addb'],
     pal: ['l'],
     help: ['m', 'keys'],
@@ -25,6 +25,7 @@ function win(i, on, by) {
   const e = $(i),
     [k, b] = WINS[i];
   e.style.display = on ? 'block' : 'none';
+  if (on && i === 'lay') globalThis.Overlay?.onOpen();
   if (on) toFront(i);
   if (b) $(b).classList.toggle('on', !!on);
   draw();

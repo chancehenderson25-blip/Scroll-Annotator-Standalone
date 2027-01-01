@@ -126,7 +126,7 @@ All of them work on the picked structure, on the slice you are on.
 - **Keep this place (L)** remembers the spot, the zoom and a note. **Copy a link to this spot** gives an address that opens it on this app.
 - **Examined:** tick **this slice**, or **this view (J)** for the part you see. Unmarked ground counts as empty only where you said so; everywhere else it is
   unknown. Being on a slice doesn't count.
-- **Save marks** gives everything as one JSON file. **Labels and points, out and in** has the forms for other programs: [formats.md](formats.md).
+- **Save marks** gives everything as one JSON file. **Export** has the forms for other programs: [formats.md](formats.md).
 
 ## Phone and small tablet
 

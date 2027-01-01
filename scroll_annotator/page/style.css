@@ -2437,3 +2437,11 @@ body.small #mhand {display:none}
   #shelf>header:has(#mySearch) {flex-wrap:wrap;height:auto;padding:6px;gap:5px}
   #shelf .library .gone {position:absolute;inset:0 0 0 auto;width:min(410px,100%);z-index:2}
 }
+
+#shelf .firstScan {display:flex;gap:8px;padding:10px 14px;background:var(--sheet)}
+@media(max-width:950px) {
+  #shelf>header:has(#gq) {flex-wrap:wrap;height:auto;padding:6px;gap:5px}
+  #shelf .gwrap.opened .gone {position:absolute;inset:0 0 0 auto;width:min(410px,100%);z-index:2}
+  #shelf .gwrap:has(.gone) {position:relative}
+  #shelf>footer {overflow-wrap:anywhere}
+}

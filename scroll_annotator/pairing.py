@@ -85,7 +85,7 @@ class Pairing:
         ip = local_ipv4()
         base_port = int(self.app.settings["port"]) + 1
         srv = None
-        for p in (base_port, base_port + 1, 0):
+        for p in (p for p in (base_port, base_port + 1, 0) if p <= 65535):
             try:
                 srv = ThreadingHTTPServer((ip, p), self.app.RequestHandlerClass)
                 break
@@ -130,7 +130,7 @@ class Pairing:
         svg_code = None
         if self.lan_server and self.qr_token and now < self.qr_exp:
             url = f"http://{self.lan_ip}:{self.lan_port}/pair?t={self.qr_token}"
-            svg_code = qr.svg(url, border=3, size_px=220)
+            svg_code = qr.svg(url, border=4, size_px=220)
         return {
             "active": self.lan_server is not None,
             "lan_ip": self.lan_ip,

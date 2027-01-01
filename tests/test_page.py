@@ -313,6 +313,57 @@ class InTheBrowser(unittest.TestCase):
             self.assertEqual(panes.first.bounding_box(), after)
             p.close()
 
+    def test_two_bundles_keep_both_exports(self):
+        with running() as (a, i):
+            p = self.open(a, i)
+            p.key("n")
+            p.line((50, 50), (120, 120))
+            p.pg.click("#expb")
+            for _ in range(2):
+                p.pg.click("#fvc3d")
+                p.until("$('fsaid').textContent.includes('bundle saved:')", 15)
+            files = os.listdir(os.path.join(a.data, "exports", i))
+            for kind in ("points", "labels"):
+                self.assertEqual(sum(n.startswith(f"vc3d-wraps-{kind}-") for n in files), 2, files)
+            p.close()
+
+    def test_pair_same_level_and_receive_stroke(self):
+        from unittest.mock import patch
+
+        with running() as (a, i), patch("scroll_annotator.pairing.local_ipv4", return_value="127.0.0.1"):
+            pc = self.open(a, i + "@1", (1280, 720))
+            ctx = self.b.new_context(viewport=dict(width=390, height=844), has_touch=True, is_mobile=True)
+            try:
+                pc.pg.click("#pairb")
+                pc.pg.locator("#pairqr svg").wait_for()
+                phone = ctx.new_page()
+                phone.goto(pc.pg.inner_text("#pairurl"))
+                self.assertEqual(phone.inner_text(".code"), pc.pg.inner_text("#paircode"))
+                pc.pg.get_by_role("button", name="Allow", exact=True).click()
+                for _ in range(60):
+                    try:
+                        if phone.evaluate("typeof B !== 'undefined' && B && B.visitor && B.level === 1"):
+                            break
+                    except Exception:
+                        pass  # navigation from the pairing page
+                    time.sleep(0.2)
+                else:
+                    self.fail("Phone did not open the shared resolution")
+                pc.key("Escape")
+                pc.key("n")
+                pc.line((50, 50), (66, 60))
+                wrap = json.dumps(pc.js("sel"))
+                for _ in range(75):
+                    if phone.evaluate(f"marks.get(Z())?.by.get({wrap})?.size > 0"):
+                        break
+                    time.sleep(0.2)
+                else:
+                    self.fail("Phone did not receive the desktop stroke")
+            finally:
+                ctx.close()
+                a.app.pairing.stop()
+                pc.close()
+
     def test_snap_and_sync_source(self):
         with running() as (a, i):
             p = self.open(a, i)

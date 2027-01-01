@@ -79,7 +79,7 @@
   async function startPair() {
     $('pairerr').textContent = '';
     try {
-      const j = await post('/pair/start', { scan: typeof SCAN === 'string' ? SCAN : '' });
+      const j = await post('/pair/start', { scan: typeof SCAN === 'string' ? SCAN + LV : '' });
       render(j);
       stopPoll();
       timer = setTimeout(poll, 1200);

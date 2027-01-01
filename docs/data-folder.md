@@ -54,4 +54,4 @@ for scan in os.listdir(folder):
 - **Unmarked isn't empty,** unless the slice stands among the examined ones.
 - **Marks made at a smaller size** come out as all the full-size voxels they stand for. `made_at` says at which size they were made: 0 is the full size, 1 half of it.
 - **Which slices began as a suggestion** stands in `s["suggested"]`: the structure, the slice, where the trace came from and how far you shifted it.
-- For the same in one file without this code, use **Places > Save marks**.
+- For the same in one file without this code, use **More > Places > Save marks**.

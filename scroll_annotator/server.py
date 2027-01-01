@@ -107,6 +107,8 @@ class H(BaseHTTPRequestHandler):
     def visitor(self):
         """Does the connection come from another address than this computer's own 127.0.0.1 or ::1? The connection says so itself; the Host
         header doesn't count, as whoever asks can write into it what they like."""
+        if getattr(self.server, "is_lan_pairing", False):
+            return True
         a = ipaddress.ip_address(self.client_address[0].split("%")[0])
         return not (getattr(a, "ipv4_mapped", None) or a).is_loopback
 

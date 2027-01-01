@@ -45,6 +45,20 @@ class Scans(unittest.TestCase):
         for z in zs:
             np.testing.assert_array_equal(whole(v, 0, z), a[z])
 
+    def test_gap_in_packed_scan_is_not_editable(self):
+        for layer in (1, 3):
+            prefix = f"{self.d}/{layer}"
+            for suffix in (".ok", ".dat"):
+                with open(prefix + suffix, "wb") as f:
+                    f.write(b"0")
+            np.save(prefix + ".idx.npy", np.zeros((1, 8, 1, 1, 2), dtype=np.int64))
+        v = self.view(self.d)
+        self.assertEqual(v.pieces(128), {"all": scans.OK})
+        self.assertEqual(v.pieces(256), {"all": scans.NOT})
+        self.assertFalse(v.tile(0, 256, 0, 0)[1])
+        self.assertEqual(v.pieces(383), {"all": scans.NOT})
+        self.assertEqual(v.pieces(384), {"all": scans.OK})
+
     def test_zarr_2_with_sizes(self):
         a = numbers((70, 300, 270))
         sample.write(self.d + "/a.zarr", a, "a", 7.5, levels=3)

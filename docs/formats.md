@@ -1,6 +1,6 @@
 # Files: marks out and in, TIFF scans, surfaces
 
-**Places > Labels and points, out and in.** What is saved goes into `exports/<scan>/` in the data folder. A file that is there already is
+**Export** on the left toolbar. What is saved goes into `exports/<scan>/` in the data folder. A file that is there already is
 written over only after you say so.
 
 Bringing in has two steps. **Look into it** reads the file and says what is in it: names, voxels, slices, and what lies outside of the scan.
@@ -112,7 +112,7 @@ and go out again; they can't be changed in the app.
 - **If they go up by 1 from a number above 1,** the folder counts as a part of a larger scan. NRRD, single TIFFs, points, lines and surfaces then
   count that scan's slices, and TIFFs by slice get the numbers of the scan's own files.
 - **If they go up by more,** the app only counts the files. Give the voxel size as z, y, x if the slices lie further apart than the pixels.
-- A file that is damaged, or of another size than the first, is striped blue as a slice that couldn't be read.
+- A file that is damaged, or of another size than the first, is marked unavailable as a slice that couldn't be read.
 - Packed pictures are slower, above all in the cuts from the side: for each slice the whole picture has to be unpacked.
 - Not from an address, and not one TIFF with many pages.
 
@@ -131,7 +131,7 @@ its files aren't either.** O and Space hide it with your marks.
 
 ## The JSON record
 
-**Places > Save marks** gives everything in one JSON file: marks at the size they were made, places with notes, points, and which slices were gone
+**More > Places > Save marks** gives everything in one JSON file: marks at the size they were made, places with notes, points, and which slices were gone
 over. It comes in again too, except for the slices that were gone over: that is for whoever looks at them to say.
 
 ## Not supported

@@ -1,7 +1,7 @@
 """A scan, read piece by piece through the zarr package, and how one page looks at it.
 
 A place is in one of two states: OK (a number; a piece the scan leaves out is empty by the format's own rule, so it is 0) or NOT (a broken
-file, or no answer from the address). NOT is never taken for dark scan: the page draws stripes there and paints nothing."""
+file, or no answer from the address). NOT is never taken for dark scan: the page masks it and paints nothing."""
 
 import collections
 import json
@@ -351,6 +351,9 @@ class View:
         """Which parts of a slice couldn't be read, as far as anybody asked for them: cells of `cell` voxels a side, one byte each, row by
         row."""
         c = self.copy
+        layers = getattr(c.array, "layers", None)
+        if layers and z // 128 not in layers:
+            return dict(all=NOT)
         with c.lock:
             bad = [p[1:] for p in c.unread if p[0] == z // c.part[0]]
         if not bad:

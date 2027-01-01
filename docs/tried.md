@@ -1,5 +1,13 @@
 # What was tried, and what wasn't
 
+## Standalone review
+
+On Windows with Python 3.13 and Chrome 159, a clean installation passed 81 tests. The sample walkthrough painted slice 128, carried the trace to 138, and matched OME-Zarr, NRRD and TIFF voxels after export. Both slices remained marked after restart. Two consecutive VC3D bundle exports retained both pairs. A QR code decoded from the browser opened a second, mobile-sized browser on loopback; after approval it received a stroke at the same resolution. This does not test physical Wi-Fi or pen hardware.
+
+The public catalog returned 60 entries, including 46 models. A Paris 4 mesh and a small block of its public 7.91 micrometer scan loaded. This checks connectivity, not real-scroll tracing accuracy.
+
+## Earlier testing
+
 As of 27 December 2026. "By script" means that a program worked the real page in a real browser, with mouse, pen and touch events of its own making. **Nobody has yet
 worked with this version by hand for longer, and nobody outside has tried it.**
 

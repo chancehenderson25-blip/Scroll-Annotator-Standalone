@@ -1,6 +1,7 @@
 numpy>=2.0
 scipy>=1.14
 zarr>=3.1
+numcodecs>=0.14
 fsspec>=2024.10
 aiohttp>=3.10
 pillow>=11.0

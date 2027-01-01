@@ -145,7 +145,7 @@ const Overlay = (() => {
 
   function begin() {
     if (!$('ovload')) return;
-    loadList();
+    if (B.visitor) { $('ovs').style.display = 'none'; return; }
     $('ovload').onclick = () => {
       const sel = $('ovsel');
       if (!sel.value) return say('Pick a prediction overlay from the list first', true);
@@ -177,6 +177,6 @@ const Overlay = (() => {
     };
   }
 
-  return { begin, lay, clear };
+  return { begin, lay, clear, onOpen() { if (!list && !B.visitor) loadList(); } };
 })();
 globalThis.Overlay = Overlay;

@@ -17,6 +17,7 @@ const Files = (() => {
     shows = (i, on) => ($(i).style.display = on ? '' : 'none');
   async function ask(what, body) {
     for (let i = 0; i < 50 && (sending || queue.length) && !cutOff; i++) await new Promise(q => setTimeout(q, 100)); // the last stroke goes first
+    if (sending || queue.length) return {no: 1, why: 'Unsaved edits are still queued. Wait for Saved, then try again.'};
     for (const e of $('fil').querySelectorAll('section button')) e.disabled = true;
     try {
       const a = await fetch(A('/' + what), {
@@ -69,11 +70,13 @@ const Files = (() => {
   async function saveVc3dBundle() {
     says('fsaid', 'Exporting VC3D / Spiral-Fit bundle (Points + OME-Zarr)…');
     shows('fover', false);
+    // Keep each pair together without silently replacing a previous export.
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-');
     const p1 = await ask('write', {
       form: 'points',
       what: 'wraps',
-      name: 'vc3d-wraps-points',
-      over: true,
+      name: 'vc3d-wraps-points-' + stamp,
+      over: false,
       step: $('fstep')?.value || '20',
       nth: $('fnth')?.value || '10',
       absolute: false,
@@ -83,8 +86,8 @@ const Files = (() => {
     const p2 = await ask('write', {
       form: 'zarr',
       what: 'wraps',
-      name: 'vc3d-wraps-labels',
-      over: true,
+      name: 'vc3d-wraps-labels-' + stamp,
+      over: false,
     });
     if (p2.no) return says('fsaid', ['Points saved: ' + p1.path, 'Zarr failed: ' + p2.why], 1);
     says('fsaid', ['VC3D / Spiral-Fit bundle saved:', 'Points: ' + p1.path, 'OME-Zarr: ' + p2.path]);

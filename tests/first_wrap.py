@@ -55,8 +55,7 @@ def main(at, data):
         p.key("y")
         p.saved()
         print(f"Painted on slice 128, followed to {p.js('Z()')} and kept, after {time.time() - t0:.0f} s")
-        p.pg.click("#plb")
-        p.pg.click("#filb")
+        p.pg.click("#expb")
         saved = {}
         for form in ("zarr", "nrrd", "tiff", "points"):
             p.pg.select_option("#fform", form)
