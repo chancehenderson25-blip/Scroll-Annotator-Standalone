@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scroll-annotator"
+description = "Draw wraps, plies and gaps on CT scans of rolled papyri, slice by slice, in the browser"
+readme = "README.md"
+requires-python = ">=3.12"
+dynamic = ["version"]
+dependencies = ["numpy>=2.0", "scipy>=1.14", "zarr>=3.1", "fsspec>=2024.10", "aiohttp>=3.10", "pillow>=11.0"]
+
+[project.optional-dependencies]
+packed = ["vc-delta3d>=0.3"]
+
+[project.scripts]
+scroll-annotator = "scroll_annotator.__main__:main"
+
+[tool.setuptools]
+packages = ["scroll_annotator", "scroll_annotator.formats"]
+
+[tool.setuptools.dynamic]
+version = {attr = "scroll_annotator.__version__"}
+
+[tool.setuptools.package-data]
+scroll_annotator = ["page/*", "page/fonts/*"]

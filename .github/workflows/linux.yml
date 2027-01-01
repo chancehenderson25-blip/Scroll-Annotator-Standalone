@@ -1,0 +1,102 @@
+# Tries the app on Linux: installed by the README's own commands, started, opened, painted in, saved out. It reads this repository and
+# publishes nothing.
+name: Linux
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux
+  cancel-in-progress: true
+
+env:
+  APP: https://github.com/chancehenderson25-blip/Scroll-Annotator-Standalone.git
+
+jobs:
+  bare:
+    name: Bare Ubuntu ${{ matrix.ubuntu }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { ubuntu: "24.04", steps: linux }
+          - { ubuntu: "22.04", steps: linux-old-python }
+    container: ubuntu:${{ matrix.ubuntu }}
+    steps:
+      - name: What a desktop has and this small image lacks, and yes to every question
+        run: |
+          echo 'APT::Get::Assume-Yes "true";' > /etc/apt/apt.conf.d/yes
+          apt-get update -qq && apt-get install -qq sudo git python3 python3-venv ca-certificates > /dev/null
+          python3 --version
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: With a Python that is too old, pip says so
+        if: matrix.steps == 'linux-old-python'
+        run: |
+          python3 -m venv /tmp/old
+          ! /tmp/old/bin/python -m pip install -r requirements.txt > /tmp/old.txt 2>&1
+          grep "No matching distribution found" /tmp/old.txt
+      - name: Install and start by the README
+        run: |
+          git config --global --add safe.directory '*'
+          git config --global url."$GITHUB_WORKSPACE".insteadOf "$APP"
+          sh tests/by_the_readme.sh ${{ matrix.steps }} /tmp/fresh > /tmp/app.txt 2>&1 &
+          for i in $(seq 300); do grep -q "Ctrl+C stops it" /tmp/app.txt && break; sleep 1; done
+          cat /tmp/app.txt
+          cd /tmp/fresh/Scroll-Annotator-Standalone
+          .venv/bin/python -c "import urllib.request as u; print(u.urlopen('http://127.0.0.1:8642/shelf').read().decode())" | grep "Made-up scroll"
+      - name: Tests without a browser
+        run: |
+          cd /tmp/fresh/Scroll-Annotator-Standalone
+          .venv/bin/python -m unittest
+
+  page:
+    name: The page in Chrome
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install and start by the README
+        run: |
+          echo 'APT::Get::Assume-Yes "true";' | sudo tee /etc/apt/apt.conf.d/yes > /dev/null
+          git config --global url."$GITHUB_WORKSPACE".insteadOf "$APP"
+          printf '#!/bin/sh\necho "$1" > /tmp/opened.txt\n' > /tmp/browser && chmod +x /tmp/browser
+          export PATH=/usr/bin:$PATH BROWSER="/tmp/browser %s"
+          nohup sh tests/by_the_readme.sh linux /tmp/fresh > /tmp/app.txt 2>&1 &
+          for i in $(seq 300); do grep -q "Ctrl+C stops it" /tmp/app.txt && break; sleep 1; done
+          sleep 2
+          cat /tmp/app.txt
+          echo "The app opened: $(cat /tmp/opened.txt)"
+      - name: A first wrap, painted and saved
+        run: |
+          cd /tmp/fresh/Scroll-Annotator-Standalone
+          .venv/bin/python -m pip install -q playwright pynrrd
+          .venv/bin/python -m tests.first_wrap http://127.0.0.1:8642/ ~/scroll-annotator
+      - name: From another computer, as docs/other-devices.md says
+        run: |
+          cd /tmp/fresh/Scroll-Annotator-Standalone
+          sudo systemctl start ssh
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          ssh-keygen -q -t ed25519 -N '' -f /tmp/key && cat /tmp/key.pub >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys
+          ssh -i /tmp/key -o StrictHostKeyChecking=no -f -N -L 8700:127.0.0.1:8642 "$USER@127.0.0.1"
+          curl -fsS http://127.0.0.1:8700/shelf | grep -q "Made-up scroll" && echo "through ssh: yes"
+          me=$(hostname -I | cut -d' ' -f1)
+          ! curl -fsS "http://$me:8642/shelf" && echo "by the network, as it comes: no"
+          nohup .venv/bin/python -m scroll_annotator --no-browser --port 8701 --address 0.0.0.0 --name "$me" > /tmp/open.txt 2>&1 &
+          sleep 5; cat /tmp/open.txt
+          curl -fsS "http://$me:8701/shelf" | grep -q "Made-up scroll" && echo "by the network, once opened: yes"
+          ! curl -fsS -H "Host: elsewhere.example:8701" "http://$me:8701/shelf" && echo "by a name it wasn't given: no"
+      - name: Tests, with those of the page
+        run: |
+          cd /tmp/fresh/Scroll-Annotator-Standalone
+          .venv/bin/python -m unittest
