@@ -15,7 +15,7 @@ What came out when the same tasks were done in this app, in VC3D (the contest's 
 | | This app | VC3D | napari |
 |---|---|---|---|
 | Version | commit `35238c4`, Chrome 159 | build `9adb258`, 27 December 2026 | 0.10.1, PyQt6 6.12.2 |
-| License | not chosen yet | GPL-3.0 | BSD-3-Clause |
+| License | [MIT](../LICENSE) (standalone release) | GPL-3.0 | BSD-3-Clause |
 | Driven by | real mouse and key events | its own control channel for scripts | real mouse and key events |
 
 Windows 11, Intel i7-11700K, 32 GB, **busy with other work all the time**. No program showed a window.

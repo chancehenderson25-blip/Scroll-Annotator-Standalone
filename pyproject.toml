@@ -4,6 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scroll-annotator"
+license = "MIT"
+license-files = ["LICENSE", "NOTICES.md", "scroll_annotator/page/fonts/Inter-LICENSE.txt"]
 description = "Draw wraps, plies and gaps on CT scans of rolled papyri, slice by slice, in the browser"
 readme = "README.md"
 requires-python = ">=3.12"

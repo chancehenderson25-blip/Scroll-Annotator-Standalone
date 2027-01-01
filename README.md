@@ -5,8 +5,8 @@ pen, a mouse or a finger: wraps, their inner and outer plies, the gaps between t
 that you check. What you marked goes out as label volumes (OME-Zarr, NRRD, TIFF), as points with wrap numbers, and as line annotations, for
 VC3D and other programs, and comes in from such files too.
 
-**In preparation. Not released. The license is still to be chosen**, so for now nobody may copy or pass on this code. The parts that come from
-others keep their own licenses: see [NOTICES.md](NOTICES.md).
+**Public release.** The original application code is available under the [MIT License](LICENSE).
+Third-party components, scans and scan images retain their own licenses and attribution. See [NOTICES.md](NOTICES.md).
 
 Developed with assistance from Claude and Codex.
 
@@ -23,7 +23,7 @@ cuts, and the saved labels in VC3D.*
 
 **Quick start from a ZIP:** extract the entire folder. Install [Python 3.12 or newer](https://www.python.org/downloads/). Double-click **Launch Scroll-Annotator.bat** on Windows or run **sh launch.sh** on Linux with python3-venv installed. Type **y** to create a local virtual environment and download dependencies. On an empty shelf, select **Try sample offline**. Keep the terminal open. For a local scan use **Scans > My scrolls > + Add scan > Browse**. The public gallery and streaming need internet.
 
-**Manual setup:** use a modern browser and git (private repository access required for cloning). From an extracted ZIP skip the clone and cd lines and open a terminal in the extracted folder. The last command makes a small made-up scroll, which takes up to
+**Manual setup:** use a modern browser and Git. From an extracted ZIP skip the clone and cd lines and open a terminal in the extracted folder. The last command makes a small made-up scroll, which takes up to
 a minute and no network, and opens it in your browser. If no page opens, go to http://127.0.0.1:8642/ yourself.
 
 ### Windows

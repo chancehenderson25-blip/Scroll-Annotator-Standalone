@@ -1,6 +1,6 @@
 # Parts by others
 
-**The license of this app itself is still to be chosen.** Whatever it will be, it doesn't cover what stands on this page.
+The [MIT License](LICENSE) covers the original application code. The third-party materials below remain subject to their own terms.
 
 ## In this repository
 
@@ -64,7 +64,7 @@ SOFTWARE.
 ### Pictures of a real scan
 
 These three show the Vesuvius Challenge's scan of PHerc. 814, volume 20250804134230, cut out and coloured. **They stay under
-[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/),** whatever license the app gets: not for commercial purposes, and with credit.
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/),** independently of the application license: not for commercial purposes, and with credit.
 
 - `docs/comparison/pictures/real-ours-first-slice.png`
 - `docs/comparison/pictures/real-ours-20-slices-on.png`
